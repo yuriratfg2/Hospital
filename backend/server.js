@@ -245,7 +245,8 @@ app.get("/medicacoes", (req, res) => {
   res.json(db.consultas);
 });
 
-// START
-app.listen(3000, () => {
-  console.log("🏥 CliniVera rodando em http://localhost:3000");
+// START: use the port assigned by Render and listen on the external interface.
+const PORT = Number(process.env.PORT) || 3000;
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`🏥 CliniVera rodando na porta ${PORT}`);
 });
