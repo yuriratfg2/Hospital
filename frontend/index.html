@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CliniVera | Sistema Hospitalar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.92)),
+        url("fundo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+/* Névoa */
+body::before {
+    content: "";
+    position: fixed;
+    width: 220%;
+    height: 220%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,.07),
+        transparent 70%
+    );
+
+    filter: blur(90px);
+    animation: fog 18s linear infinite;
+}
+
+@keyframes fog {
+    0% { transform: translate(-15%, -10%); }
+    50% { transform: translate(10%, 8%); }
+    100% { transform: translate(-15%, -10%); }
+}
+
+/* Partículas */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image: radial-gradient(
+        #ffb100 1px,
+        transparent 1px
+    );
+
+    background-size: 90px 90px;
+    opacity: .08;
+    animation: sparks 25s linear infinite;
+}
+
+@keyframes sparks {
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
+}
+
+/* Caixa principal */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 430px;
+    max-width: calc(100% - 30px);
+    padding: 45px;
+    border-radius: 18px;
+    text-align: center;
+
+    background: rgba(20,20,20,.55);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(193,147,56,.6);
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.9),
+        inset 0 0 18px rgba(255,215,0,.05);
+
+    transition: transform .4s;
+}
+
+.container:hover {
+    transform: translateY(-3px);
+}
+
+h1 {
+    font-size: 85px;
+    color: #d6a541;
+
+    text-shadow:
+        0 0 20px #ffcb4d,
+        0 0 40px #7b0000;
+
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #d8c28d;
+    font-size: 33px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    text-shadow: 3px 3px 8px black;
+}
+
+input {
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    font-size: 17px;
+    color: white;
+    font-family: inherit;
+
+    background: rgba(255,255,255,.08);
+    border: 1px solid #826126;
+    border-radius: 10px;
+    outline: none;
+    transition: .3s;
+}
+
+input::placeholder {
+    color: #c8c8c8;
+}
+
+input:focus {
+    border-color: #d9a83f;
+    box-shadow: 0 0 20px #d9a83f;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: white;
+
+    background: linear-gradient(
+        90deg,
+        #560000,
+        #a10000,
+        #d48d00
+    );
+
+    transition: .35s;
+    box-shadow: 0 0 25px rgba(255,80,0,.45);
+}
+
+button:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 30px #ff4800,
+        0 0 55px #d7a017;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 65px;
+    }
+
+    h2 {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="brand-mark" aria-label="CliniVera">+</h1>
+
+    <h2>CliniVera</h2>
+
+    <form id="loginForm">
+        <input
+            id="usuario"
+            name="usuario"
+            type="text"
+            placeholder="Usuário"
+            autocomplete="username"
+            required
+        >
+
+        <input
+            id="senha"
+            name="senha"
+            type="password"
+            placeholder="Senha"
+            autocomplete="current-password"
+            required
+        >
+
+        <button id="btnEntrar" type="submit">
+            ENTRAR
+        </button>
+    </form>
+
+</div>
+
+<script>
+const formulario = document.getElementById("loginForm");
+const campoUsuario = document.getElementById("usuario");
+const campoSenha = document.getElementById("senha");
+const btnEntrar = document.getElementById("btnEntrar");
+
+/* LOGIN */
+formulario.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const usuario = campoUsuario.value.trim();
+    const senha = campoSenha.value;
+
+    if (!usuario || !senha) {
+        alert("Preencha o usuário e a senha.");
+        return;
+    }
+
+    btnEntrar.disabled = true;
+    btnEntrar.textContent = "VERIFICANDO...";
+
+    try {
+        const resposta = await fetch("http://localhost:3000/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                usuario: usuario,
+                senha: senha
+            })
+        });
+
+        const data = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(
+                data.erro || "Usuário ou senha inválidos."
+            );
+        }
+
+        if (data.tipo === "triagem") {
+            window.location.href = "triagem.html";
+
+        } else if (data.tipo === "medico") {
+            window.location.href = "medico.html";
+
+        } else if (data.tipo === "atendimento") {
+            window.location.href = "atendimento.html";
+
+        } else {
+            alert("Tipo de usuário não reconhecido.");
+        }
+
+    } catch (erro) {
+        if (erro instanceof TypeError) {
+            alert("Servidor offline. Verifique se o backend está iniciado.");
+        } else {
+            alert(erro.message);
+        }
+
+    } finally {
+        btnEntrar.disabled = false;
+        btnEntrar.textContent = "ENTRAR";
+    }
+});
+
+/* ATALHO ADMINISTRATIVO: CTRL + ALT + A */
+document.addEventListener("keydown", function(e) {
+    if (
+        e.ctrlKey &&
+        e.altKey &&
+        e.key.toLowerCase() === "a"
+    ) {
+        e.preventDefault();
+        window.location.href = "admin.html";
+    }
+});
+</script>
+
+</body>
+</html>

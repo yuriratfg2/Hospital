@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CliniVera - Medicações</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Cinzel',serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.95)),
+    url("fundo.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    overflow:hidden;
+
+}
+
+/* Névoa */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220%;
+    height:220%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,255,255,.07),
+    transparent 70%);
+
+    filter:blur(90px);
+
+    animation:nevoa 18s linear infinite;
+
+}
+
+@keyframes nevoa{
+
+0%{transform:translate(-15%,-10%);}
+50%{transform:translate(10%,8%);}
+100%{transform:translate(-15%,-10%);}
+
+}
+
+.container{
+
+    position:relative;
+
+    z-index:10;
+
+    width:900px;
+
+    max-height:85vh;
+
+    overflow-y:auto;
+
+    padding:40px;
+
+    border-radius:18px;
+
+    background:rgba(20,20,20,.60);
+
+    backdrop-filter:blur(12px);
+
+    border:2px solid rgba(205,160,55,.6);
+
+    box-shadow:
+    0 0 40px rgba(0,0,0,.8),
+    inset 0 0 20px rgba(255,215,0,.05);
+
+}
+
+.container::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+.container::-webkit-scrollbar-thumb{
+
+background:#b6862b;
+border-radius:20px;
+
+}
+
+h1{
+
+    font-size:75px;
+
+    color:#d8a843;
+
+    text-align:center;
+
+    text-shadow:
+    0 0 20px #ffcb4d,
+    0 0 40px #7a0000;
+
+}
+
+h2{
+
+    text-align:center;
+
+    color:#d8c28d;
+
+    margin:20px 0 35px;
+
+    letter-spacing:3px;
+
+    text-shadow:3px 3px 8px black;
+
+}
+
+.card{
+
+    margin-bottom:20px;
+
+    padding:25px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.05);
+
+    border-left:6px solid #c99b35;
+
+    box-shadow:
+    0 0 18px rgba(0,0,0,.45);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 30px rgba(212,160,23,.5);
+
+}
+
+.card h3{
+
+    color:#ffcb62;
+
+    margin-bottom:15px;
+
+    font-size:24px;
+
+}
+
+.card p{
+
+    color:#eeeeee;
+
+    margin:10px 0;
+
+    line-height:1.7;
+
+}
+
+.card b{
+
+    color:#d6a541;
+
+}
+
+.vazio{
+
+    text-align:center;
+
+    color:#ddd;
+
+    font-size:20px;
+
+}
+
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+<a class="exit-button" href="index.html">Sair</a>
+
+
+<div class="container">
+
+<h1 class="brand-mark" aria-label="CliniVera">+</h1>
+
+<h2>💊 MEDICAÇÕES PRESCRITAS</h2>
+
+<div id="listaMedicacoes"></div>
+
+</div>
+
+<script>
+
+function carregarMedicacoesPrescritas(){
+
+fetch("http://localhost:3000/medicacoes")
+
+.then(r=>r.json())
+
+.then(data=>{
+
+const div=document.getElementById("listaMedicacoes");
+
+div.innerHTML="";
+
+if(data.length===0){
+
+div.innerHTML="<p class='vazio'>⚠ Nenhuma medicação prescrita.</p>";
+
+return;
+
+}
+
+data.forEach(c=>{
+
+div.innerHTML+=`
+
+<div class="card">
+
+<h3>🧑 ${c.paciente}</h3>
+
+<p><b>💊 Medicação:</b> ${c.medicacao}</p>
+
+<p><b>🩺 Diagnóstico:</b> ${c.diagnostico}</p>
+
+<p><b>📝 Observações:</b> ${c.obs || "Nenhuma"}</p>
+
+</div>
+
+`;
+
+});
+
+})
+
+.catch(()=>{
+
+document.getElementById("listaMedicacoes").innerHTML=
+
+"<p class='vazio'>Servidor indisponível.</p>";
+
+});
+
+}
+
+carregarMedicacoesPrescritas();
+
+</script>
+
+</body>
+
+</html>

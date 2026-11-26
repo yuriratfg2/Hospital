@@ -1,0 +1,572 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    },
+    {
+      "nome": "asdadasdas",
+      "email": "adasdasd@gmail",
+      "usuario": "adasdasd@gmail",
+      "senha": "sddsadsa",
+      "tipo": "atendimento"
+    },
+    {
+      "nome": "AasASasASa",
+      "email": "ASSa@gmail",
+      "usuario": "ASSa@gmail",
+      "senha": "ASAsASa",
+      "tipo": "triagem"
+    },
+    {
+      "nome": "Yuri",
+      "email": "yturi@gamil.com",
+      "usuario": "yturi@gamil.com",
+      "senha": "1231234123",
+      "tipo": "medico"
+    },
+    {
+      "nome": "Luiza anti cristo",
+      "email": "luluatiuchiha@gmail.com",
+      "usuario": "luluatiuchiha@gmail.com",
+      "senha": "1234567890-",
+      "tipo": "atendimento"
+    },
+    {
+      "nome": "ubira cachorro",
+      "email": "ubrira@gmail",
+      "usuario": "ubrira@gmail",
+      "senha": "12345678",
+      "tipo": "atendimento"
+    },
+    {
+      "nome": "yuri matador",
+      "email": "matei67@gmail.com",
+      "usuario": "matei67@gmail.com",
+      "senha": "1234567",
+      "tipo": "medico"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1776857728699,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T11:35:28.699Z"
+    },
+    {
+      "id": 1776865888237,
+      "nome": "jesus",
+      "cpf": "0000000000000",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T13:51:28.237Z"
+    },
+    {
+      "id": 1776868888454,
+      "nome": "kinder ovo ",
+      "cpf": "6546468844",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T14:41:28.454Z"
+    },
+    {
+      "id": 1776871886695,
+      "nome": "enzo",
+      "cpf": "545343554",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T15:31:26.695Z"
+    },
+    {
+      "id": 1777895890000,
+      "nome": "teste08",
+      "cpf": "rgregregergerg",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-05-04T11:58:10.000Z"
+    },
+    {
+      "id": 1777895903949,
+      "nome": "teste08",
+      "cpf": "45345435434353",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-05-04T11:58:23.949Z"
+    },
+    {
+      "id": 1778767273416,
+      "nome": "yan",
+      "cpf": "53434449.9.449",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-05-14T14:01:13.416Z"
+    },
+    {
+      "id": 1778768219883,
+      "nome": "test50",
+      "cpf": "3253545235",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-05-14T14:16:59.883Z"
+    },
+    {
+      "id": 1778843781579,
+      "nome": "adriana",
+      "cpf": "45455435",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-05-15T11:16:21.579Z"
+    },
+    {
+      "id": 1792671817898,
+      "nome": "maryana borges",
+      "cpf": "00100200322",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-10-22T12:23:37.898Z"
+    },
+    {
+      "id": 1792672042479,
+      "nome": "sdsadasasda",
+      "cpf": "1234567",
+      "tipo": "Convênio",
+      "status": "triagem",
+      "createdAt": "2026-10-22T12:27:22.479Z"
+    },
+    {
+      "id": 1792672211199,
+      "nome": "123123123",
+      "cpf": "1212312312",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-10-22T12:30:11.199Z"
+    },
+    {
+      "id": 1792672414751,
+      "nome": "maria eduarda",
+      "cpf": "00900800765",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-10-22T12:33:34.751Z"
+    }
+  ],
+  "triagens": [
+    {
+      "id": 1776170673545,
+      "nome": "test",
+      "sintomas": "teste",
+      "temp": "test",
+      "risco": "verde",
+      "alergia": "teste"
+    },
+    {
+      "id": 1776857490380,
+      "nome": "teste",
+      "sintomas": "",
+      "temp": "",
+      "risco": "vermelho",
+      "alergia": "",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1776857571101,
+      "nome": "Emily",
+      "sintomas": "dor no olho",
+      "temp": "39",
+      "risco": "vermelho",
+      "alergia": "pipiro",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1776865942693,
+      "nome": "jesus",
+      "sintomas": "dor no olho grego",
+      "temp": "40",
+      "risco": "vermelho",
+      "alergia": "mulher ",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1776868937414,
+      "nome": "kinder ovo ",
+      "sintomas": "dor no olho grego ",
+      "temp": "44",
+      "risco": "vermelho",
+      "alergia": "mulher",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1776871956701,
+      "nome": "ENZO",
+      "sintomas": "DOR NO OLHO GREGO",
+      "temp": "48",
+      "risco": "vermelho",
+      "alergia": "MULHER",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1777895934510,
+      "nome": "teste08",
+      "sintomas": "dor",
+      "temp": "50",
+      "risco": "vermelho",
+      "alergia": "mulhrter",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1778595086172,
+      "nome": "testee444",
+      "sintomas": "teste",
+      "temp": "90",
+      "risco": "verde",
+      "alergia": "teste",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1778595396331,
+      "nome": "teste",
+      "sintoma": "crise_ansiedade",
+      "temperatura": 39,
+      "alergia": "dorflex",
+      "risco": "vermelho",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1778595502464,
+      "nome": "teste",
+      "sintoma": "dor_leve",
+      "temperatura": 37,
+      "alergia": "nao",
+      "risco": "amarelo",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1778596152632,
+      "nome": "teste08",
+      "sintoma": "resfriado",
+      "temperatura": 40,
+      "alergia": "nao",
+      "observacao": "teste",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-12T14:29:12.632Z"
+    },
+    {
+      "id": 1778674614881,
+      "nome": "teste",
+      "sintoma": "avc",
+      "temperatura": 38,
+      "alergia": "nao",
+      "observacao": "awrwarwara",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-13T12:16:54.881Z"
+    },
+    {
+      "id": 1778767334260,
+      "nome": "yan",
+      "sintoma": "hemorragia",
+      "temperatura": 37,
+      "alergia": "dipirona",
+      "observacao": "nenhuma ",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-14T14:02:14.260Z"
+    },
+    {
+      "id": 1778768250255,
+      "nome": "teste8",
+      "sintoma": "infarto",
+      "temperatura": 37,
+      "alergia": "nao ",
+      "observacao": "teste",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-14T14:17:30.255Z"
+    },
+    {
+      "id": 1778843835856,
+      "nome": "adriana ",
+      "sintoma": "hemorragia",
+      "temperatura": 37,
+      "alergia": "dipirona",
+      "observacao": "",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-15T11:17:15.856Z"
+    },
+    {
+      "id": 1780405589261,
+      "nome": "teste",
+      "sintoma": "dor_leve",
+      "temperatura": 39,
+      "alergia": "testger",
+      "observacao": "tewwetewst",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-06-02T13:06:29.261Z"
+    },
+    {
+      "id": 1786029190682,
+      "nome": "223123",
+      "sintoma": "dor_leve",
+      "temperatura": 213,
+      "alergia": "asdas",
+      "observacao": "sadas",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-06T15:13:10.682Z"
+    },
+    {
+      "id": 1786029222113,
+      "nome": "223123",
+      "sintoma": "dor_leve",
+      "temperatura": 213,
+      "alergia": "asdas",
+      "observacao": "sadas",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-06T15:13:42.113Z"
+    },
+    {
+      "id": 1786029291489,
+      "nome": "eric",
+      "sintoma": "coriza",
+      "temperatura": 23,
+      "alergia": "asada",
+      "observacao": "asdas",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-06T15:14:51.489Z"
+    },
+    {
+      "id": 1792671146471,
+      "nome": "ubira",
+      "sintoma": "vomito",
+      "temperatura": 39,
+      "alergia": "mulher",
+      "observacao": "é doido",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T12:12:26.471Z"
+    },
+    {
+      "id": 1792672019926,
+      "nome": "maryana borges",
+      "sintoma": "coriza",
+      "temperatura": 45,
+      "alergia": "dipirona",
+      "observacao": "todas",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T12:26:59.926Z"
+    },
+    {
+      "id": 1792672618174,
+      "nome": "yuri matador",
+      "sintoma": "hemorragia",
+      "temperatura": 67,
+      "alergia": "petista",
+      "observacao": "nenhuma",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T12:36:58.174Z"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1776857474039,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-04-22T11:31:14.039Z"
+    },
+    {
+      "id": 1776857595380,
+      "paciente": "Emily",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-04-22T11:33:15.380Z"
+    },
+    {
+      "id": 1776865995021,
+      "paciente": "jesus",
+      "diagnostico": "curado",
+      "medicacao": "noboton",
+      "obs": "",
+      "createdAt": "2026-04-22T13:53:15.021Z"
+    },
+    {
+      "id": 1776869011320,
+      "paciente": "kinder ovo ",
+      "diagnostico": "teste",
+      "medicacao": "nubotom",
+      "obs": "flex ",
+      "createdAt": "2026-04-22T14:43:31.320Z"
+    },
+    {
+      "id": 1776872012556,
+      "paciente": "ENZO",
+      "diagnostico": "JA ERA ",
+      "medicacao": "NUBOTOM",
+      "obs": "",
+      "createdAt": "2026-04-22T15:33:32.556Z"
+    },
+    {
+      "id": 1778767388545,
+      "paciente": "yan",
+      "diagnostico": "test",
+      "medicacao": "test",
+      "obs": "teste",
+      "createdAt": "2026-05-14T14:03:08.545Z"
+    },
+    {
+      "id": 1778768285274,
+      "paciente": "teste8",
+      "diagnostico": "trste",
+      "medicacao": "tetetet",
+      "obs": "etetetete",
+      "createdAt": "2026-05-14T14:18:05.274Z"
+    },
+    {
+      "id": 1778769363544,
+      "paciente": "teste8",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-05-14T14:36:03.544Z"
+    },
+    {
+      "id": 1780917834569,
+      "paciente": "teste",
+      "diagnostico": "etgw",
+      "medicacao": "wetwert",
+      "obs": "wetewt",
+      "createdAt": "2026-06-08T11:23:54.569Z"
+    },
+    {
+      "id": 1781007572717,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-09T12:19:32.717Z"
+    },
+    {
+      "id": 1781007577323,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-09T12:19:37.323Z"
+    },
+    {
+      "id": 1781007795864,
+      "paciente": "adriana ",
+      "diagnostico": "teste",
+      "medicacao": "Soro fisiológico",
+      "obs": "teste",
+      "createdAt": "2026-06-09T12:23:15.864Z"
+    },
+    {
+      "id": 1781007896055,
+      "paciente": "kinder ovo ",
+      "diagnostico": "tste",
+      "medicacao": "Omeprazol",
+      "obs": "teste",
+      "createdAt": "2026-06-09T12:24:56.055Z"
+    },
+    {
+      "id": 1781007993318,
+      "paciente": "testee444",
+      "diagnostico": "ewrwewer",
+      "medicacao": "Amoxicilina",
+      "obs": "gergefregreggerg",
+      "createdAt": "2026-06-09T12:26:33.318Z"
+    },
+    {
+      "id": 1781009371706,
+      "paciente": "Emily",
+      "diagnostico": "dfhdfhfhsf",
+      "medicacao": "Amoxicilina",
+      "obs": "dfhdfhdfhdfs",
+      "createdAt": "2026-06-09T12:49:31.706Z"
+    },
+    {
+      "id": 1781010710968,
+      "paciente": "test",
+      "diagnostico": "twetewtwetwete",
+      "medicacao": "Amoxicilina",
+      "obs": "wetwetewtewt",
+      "createdAt": "2026-06-09T13:11:50.968Z"
+    },
+    {
+      "id": 1781016210683,
+      "paciente": "Emily",
+      "diagnostico": "hghtshr",
+      "medicacao": "Omeprazol",
+      "obs": "rththr",
+      "createdAt": "2026-06-09T14:43:30.683Z"
+    },
+    {
+      "id": 1786029319545,
+      "paciente": "eric",
+      "diagnostico": "asdasdaijkh",
+      "medicacao": "Amoxicilina",
+      "obs": "asdas",
+      "createdAt": "2026-08-06T15:15:19.545Z"
+    },
+    {
+      "id": 1795703840999,
+      "paciente": "test",
+      "diagnostico": "doido",
+      "medicacao": "parecetamol",
+      "quantidade": 2,
+      "obs": "",
+      "createdAt": "2026-11-26T14:37:20.999Z"
+    }
+  ],
+  "estoque": [
+    {
+      "id": 1795703813300,
+      "nome": "parecetamol",
+      "quantidade": 8,
+      "unidade": "comprimidos",
+      "categoria": "Analgesico/Antipirético"
+    }
+  ],
+  "tv": {
+    "chamada": {
+      "id": "1795703840999-hi6ype6wb6g",
+      "paciente": "test",
+      "localTipo": "CONSULTÓRIO",
+      "localNumero": "01",
+      "createdAt": "2026-11-26T14:37:20.999Z"
+    },
+    "historico": [
+      {
+        "id": "1795703840999-hi6ype6wb6g",
+        "paciente": "test",
+        "localTipo": "CONSULTÓRIO",
+        "localNumero": "01",
+        "createdAt": "2026-11-26T14:37:20.999Z"
+      }
+    ]
+  }
+}

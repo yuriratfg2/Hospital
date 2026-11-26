@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TV - CliniVera</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           BODY
+        ========================================= */
+
+        body {
+
+            font-family: 'Cinzel', serif;
+
+            min-height: 100vh;
+
+            padding: 25px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, .84),
+                    rgba(0, 0, 0, .94)
+                ),
+                url("fundo.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            color: #f4e4c1;
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+
+        /* =========================================
+           NÉVOA
+        ========================================= */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: -50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 255, 255, .08),
+                    transparent 70%
+                );
+
+            filter: blur(90px);
+
+            animation: fog 18s linear infinite;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        @keyframes fog {
+
+            0% {
+                transform: translate(-10%, -5%);
+            }
+
+            50% {
+                transform: translate(8%, 6%);
+            }
+
+            100% {
+                transform: translate(-10%, -5%);
+            }
+
+        }
+
+
+        /* =========================================
+           CONTAINER PRINCIPAL
+        ========================================= */
+
+        .tv-container {
+
+            position: relative;
+
+            z-index: 1;
+
+            width: 100%;
+
+            height: calc(100vh - 50px);
+
+            display: flex;
+
+            gap: 22px;
+
+            max-width: 1800px;
+
+            margin: auto;
+        }
+
+
+        /* =========================================
+           PAINÉIS
+        ========================================= */
+
+        .left-panel {
+
+            width: 35%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 22px;
+
+            min-width: 0;
+        }
+
+
+        .right-panel {
+
+            width: 65%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 22px;
+
+            min-width: 0;
+        }
+
+
+        /* =========================================
+           CARD PADRÃO
+        ========================================= */
+
+        .box {
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(30, 30, 30, .92),
+                    rgba(12, 12, 12, .88)
+                );
+
+            border: 2px solid rgba(212, 170, 70, .75);
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            box-shadow:
+                0 0 35px rgba(0, 0, 0, .85),
+                inset 0 0 25px rgba(216, 168, 67, .04);
+
+            backdrop-filter: blur(10px);
+
+            overflow: hidden;
+        }
+
+
+        /* brilho interno */
+
+        .box::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: 18px;
+
+            pointer-events: none;
+
+            box-shadow:
+                inset 0 0 25px rgba(216, 168, 67, .05);
+        }
+
+
+        /* =========================================
+           TÍTULOS
+        ========================================= */
+
+        .box-title {
+
+            color: #d9c38f;
+
+            font-size: clamp(24px, 2.3vw, 42px);
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+
+            text-shadow:
+                0 0 10px rgba(0, 0, 0, .9),
+                0 0 20px rgba(216, 168, 67, .15);
+
+            margin-bottom: 15px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           GUICHÊ
+        ========================================= */
+
+        .local-box {
+
+            flex: 1;
+
+            min-height: 0;
+        }
+
+
+        .local-number {
+
+            color: #d8a843;
+
+            font-family: 'Cinzel', serif;
+
+            font-size: clamp(65px, 8vw, 150px);
+
+            font-weight: 700;
+
+            line-height: 1;
+
+            text-shadow:
+                0 0 15px rgba(216, 168, 67, .5),
+                0 0 35px rgba(122, 0, 0, .25);
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .local-type {
+
+            color: #cfcfcf;
+
+            font-size: 18px;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           HISTÓRICO
+        ========================================= */
+
+        .history-box {
+
+            flex: 1.5;
+
+            justify-content: flex-start;
+
+            align-items: stretch;
+
+            min-height: 0;
+        }
+
+
+        .history-box .box-title {
+
+            align-self: center;
+
+            font-size: clamp(20px, 1.9vw, 34px);
+        }
+
+
+        #history-list {
+
+            list-style: none;
+
+            width: 100%;
+
+            margin-top: 5px;
+
+            overflow: hidden;
+
+            color: #f4e4c1;
+
+            font-size: clamp(15px, 1.4vw, 25px);
+
+            font-weight: 600;
+
+            text-align: left;
+        }
+
+
+        #history-list li {
+
+            padding: 12px 8px;
+
+            margin-bottom: 8px;
+
+            border-bottom:
+                1px solid rgba(212, 170, 70, .25);
+
+            color: #e7d7b0;
+
+            text-shadow:
+                0 0 8px rgba(0, 0, 0, .8);
+        }
+
+
+        #history-list li::before {
+
+            content: "+ ";
+
+            color: #d8a843;
+        }
+
+
+        /* =========================================
+           PACIENTE
+        ========================================= */
+
+        .patient-box {
+
+            flex: 3;
+
+            min-height: 0;
+
+            justify-content: center;
+        }
+
+
+        .patient-box .box-title {
+
+            font-size: clamp(28px, 2.7vw, 48px);
+
+            margin-bottom: 25px;
+        }
+
+
+        .patient-name {
+
+            color: #d8a843;
+
+            font-size: clamp(45px, 5.5vw, 105px);
+
+            font-weight: 700;
+
+            line-height: 1.1;
+
+            max-width: 100%;
+
+            overflow-wrap: anywhere;
+
+            word-break: break-word;
+
+            text-shadow:
+                0 0 12px rgba(216, 168, 67, .55),
+                0 0 30px rgba(122, 0, 0, .25);
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           AGUARDANDO
+        ========================================= */
+
+        .patient-name:empty {
+
+            color: #aaa;
+        }
+
+
+        /* =========================================
+           LOGO
+        ========================================= */
+
+        .logo-box {
+
+            flex: 1;
+
+            min-height: 0;
+        }
+
+
+        .logo-text {
+
+            color: #d9c38f;
+
+            font-size: clamp(25px, 3vw, 55px);
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+
+            line-height: 1.2;
+
+            text-shadow:
+                0 0 12px rgba(216, 168, 67, .35);
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .logo-icon {
+
+            display: block;
+
+            font-size: clamp(35px, 4vw, 65px);
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================================
+           ANIMAÇÃO NOVA CHAMADA
+        ========================================= */
+
+        @keyframes chamada {
+
+            0% {
+
+                transform: scale(1);
+
+                box-shadow:
+                    0 0 35px rgba(0, 0, 0, .85),
+                    inset 0 0 25px rgba(216, 168, 67, .04);
+            }
+
+            50% {
+
+                transform: scale(1.015);
+
+                border-color: #ffd45c;
+
+                box-shadow:
+                    0 0 30px rgba(216, 168, 67, .7),
+                    0 0 70px rgba(122, 0, 0, .35),
+                    inset 0 0 30px rgba(216, 168, 67, .1);
+            }
+
+            100% {
+
+                transform: scale(1);
+
+                box-shadow:
+                    0 0 35px rgba(0, 0, 0, .85),
+                    inset 0 0 25px rgba(216, 168, 67, .04);
+            }
+        }
+
+
+        .flash {
+
+            animation:
+                chamada .6s ease 3;
+        }
+
+
+        /* =========================================
+           RESPONSIVO
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            body {
+
+                overflow-y: auto;
+
+                padding: 15px;
+            }
+
+
+            .tv-container {
+
+                height: auto;
+
+                flex-direction: column;
+            }
+
+
+            .left-panel,
+            .right-panel {
+
+                width: 100%;
+            }
+
+
+            .local-box {
+
+                min-height: 220px;
+            }
+
+
+            .history-box {
+
+                min-height: 250px;
+            }
+
+
+            .patient-box {
+
+                min-height: 320px;
+            }
+
+
+            .logo-box {
+
+                min-height: 180px;
+            }
+
+        }
+
+    </style>
+    <link rel="stylesheet" href="css/site.css">
+
+</head>
+
+
+<body>
+
+    <a class="exit-button" href="index.html">Sair</a>
+
+    <div class="tv-container">
+
+
+        <!-- =====================================
+             LADO ESQUERDO
+        ====================================== -->
+
+        <div class="left-panel">
+
+
+            <!-- GUICHÊ -->
+
+            <div class="box local-box">
+
+                <div
+                    class="box-title"
+                    id="local-tipo"
+                >
+                    GUICHÊ
+                </div>
+
+
+                <div
+                    class="local-number"
+                    id="local-numero"
+                >
+                    --
+                </div>
+
+            </div>
+
+
+            <!-- ÚLTIMAS CHAMADAS -->
+
+            <div class="box history-box">
+
+                <div class="box-title">
+                    Últimas chamadas
+                </div>
+
+
+                <ul id="history-list">
+
+                    <li>
+                        Nenhuma chamada ainda
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================================
+             LADO DIREITO
+        ====================================== -->
+
+        <div class="right-panel">
+
+
+            <!-- PACIENTE -->
+
+            <div class="box patient-box">
+
+                <div class="box-title">
+                    Paciente
+                </div>
+
+
+                <div
+                    class="patient-name"
+                    id="patient-name"
+                >
+                    AGUARDANDO...
+                </div>
+
+            </div>
+
+
+            <!-- SISTEMA -->
+
+            <div class="box logo-box">
+
+                <div class="logo-text">
+
+                    <span class="logo-icon">
+                        🏥
+                    </span>
+
+                    Sistema<br>
+                    Hospitalar
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        /* =====================================
+           CONTROLE DA ÚLTIMA CHAMADA
+        ====================================== */
+
+        let ultimaChamada = null;
+        const API_BASE =
+            window.location.protocol === "file:"
+                ? "http://localhost:3000"
+                : "";
+
+
+        /* =====================================
+           ATUALIZAR TV
+        ====================================== */
+
+        async function atualizar() {
+
+            try {
+
+                const resposta =
+                    await fetch(
+                        `${API_BASE}/tv/chamada`,
+                        {
+                            cache: "no-store"
+                        }
+                    );
+
+
+                if (!resposta.ok) {
+
+                    throw new Error(
+                        "Erro HTTP: " +
+                        resposta.status
+                    );
+
+                }
+
+
+                const data =
+                    await resposta.json();
+
+
+                const chamada =
+                    data.chamada;
+
+
+                const historico =
+                    data.historico || [];
+
+
+                /* =================================
+                   CHAMADA ATUAL
+                ================================== */
+
+                if (chamada) {
+
+                    document.getElementById(
+                        "local-tipo"
+                    ).innerText =
+                        chamada.localTipo ||
+                        "GUICHÊ";
+
+
+                    document.getElementById(
+                        "local-numero"
+                    ).innerText =
+                        chamada.localNumero ||
+                        "--";
+
+
+                    document.getElementById(
+                        "patient-name"
+                    ).innerText =
+                        chamada.paciente ||
+                        "AGUARDANDO...";
+
+
+                    /* =============================
+                       VERIFICAR NOVA CHAMADA
+                    ============================== */
+
+                    if (
+                        chamada.id !==
+                        ultimaChamada
+                    ) {
+
+                        ultimaChamada =
+                            chamada.id;
+
+
+                        const patientBox =
+                            document.querySelector(
+                                ".patient-box"
+                            );
+
+
+                        patientBox.classList.remove(
+                            "flash"
+                        );
+
+
+                        void patientBox.offsetWidth;
+
+
+                        patientBox.classList.add(
+                            "flash"
+                        );
+
+                    }
+
+                }
+
+
+                /* =================================
+                   HISTÓRICO
+                ================================== */
+
+                const lista =
+                    document.getElementById(
+                        "history-list"
+                    );
+
+
+                lista.innerHTML = "";
+
+
+                if (
+                    historico.length === 0
+                ) {
+
+                    const li =
+                        document.createElement(
+                            "li"
+                        );
+
+
+                    li.innerText =
+                        "Nenhuma chamada ainda";
+
+
+                    lista.appendChild(li);
+
+                } else {
+
+                    historico
+                        .slice(0, 5)
+                        .forEach(h => {
+
+                            const li =
+                                document.createElement(
+                                    "li"
+                                );
+
+
+                            const tipo =
+                                h.localTipo
+                                    ? h.localTipo
+                                        .substring(0, 5)
+                                        .toUpperCase()
+                                    : "GUICHÊ";
+
+
+                            const numero =
+                                h.localNumero ||
+                                "--";
+
+
+                            const paciente =
+                                h.paciente ||
+                                "Paciente";
+
+
+                            li.innerText =
+                                `${tipo} ${numero} - ${paciente}`;
+
+
+                            lista.appendChild(li);
+
+                        });
+
+                }
+
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao atualizar TV:",
+                    erro
+                );
+
+            }
+
+        }
+
+
+        /* =====================================
+           PRIMEIRA ATUALIZAÇÃO
+        ====================================== */
+
+        atualizar();
+
+
+        /* =====================================
+           ATUALIZAR A CADA 2 SEGUNDOS
+        ====================================== */
+
+        setInterval(
+            atualizar,
+            2000
+        );
+
+    </script>
+
+
+</body>
+
+</html>

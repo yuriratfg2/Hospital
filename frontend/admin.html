@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin - Cadastro de Usuários</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 30px 15px;
+    background: #151515;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #242424;
+    border: 1px solid #826126;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, .5);
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #d6a541;
+    text-decoration: none;
+}
+
+h2, h3 {
+    color: #d6a541;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #826126;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #560000, #a10000, #d48d00);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+hr {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid #555;
+}
+
+#listaUsuarios {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    padding: 16px;
+    border: 1px solid #826126;
+    border-radius: 8px;
+    background: #303030;
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    margin: 6px 0;
+    line-height: 1.5;
+}
+
+.setor {
+    color: #d6a541;
+}
+
+.mensagem {
+    color: #ccc;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.erro {
+    color: #ff7777;
+}
+
+.sucesso {
+    color: #76e69a;
+}
+
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="admin-actions">
+        <a class="exit-button" href="index.html">
+            Sair
+        </a>
+        <a class="almox-link" href="almoxerifado.html">
+            Abrir almoxarifado
+        </a>
+    </div>
+
+
+    <h2>Cadastrar usuário</h2>
+
+    <form id="Formusuario">
+
+        <input
+            type="text"
+            id="nome"
+            placeholder="Nome completo"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="E-mail"
+            required
+        >
+
+        <input
+            type="password"
+            id="senha"
+            placeholder="Senha"
+            autocomplete="new-password"
+            required
+        >
+
+        <select id="tipo" required>
+            <option value="">Selecione o setor</option>
+            <option value="atendimento">Atendimento</option>
+            <option value="triagem">Triagem</option>
+            <option value="medico">Médico</option>
+        </select>
+
+        <button id="btnCadastrar" type="submit">
+            Cadastrar usuário
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h3>Lista de usuários cadastrados</h3>
+
+    <p id="mensagem" class="mensagem">
+        Carregando usuários...
+    </p>
+
+    <div id="listaUsuarios"></div>
+
+</div>
+
+<script>
+const API_URL = window.location.protocol === "file:"
+    ? "http://localhost:3000/usuarios"
+    : "/usuarios";
+
+const formulario = document.getElementById("Formusuario");
+const lista = document.getElementById("listaUsuarios");
+const mensagem = document.getElementById("mensagem");
+const botao = document.getElementById("btnCadastrar");
+
+// LÊ A RESPOSTA SEM PRESUMIR QUE ELA É JSON
+async function lerResposta(resposta) {
+    const texto = await resposta.text();
+
+    let dados;
+
+    try {
+        dados = JSON.parse(texto);
+    } catch {
+        console.error(
+            "Resposta inválida recebida do servidor:",
+            texto
+        );
+
+        if (texto.trim().toLowerCase().startsWith("<!doctype") ||
+            texto.trim().toLowerCase().startsWith("<html")) {
+            throw new Error(
+                "O servidor retornou HTML em vez de JSON. " +
+                "Confira se a rota /usuarios existe no backend."
+            );
+        }
+
+        throw new Error(
+            "O servidor retornou uma resposta inválida."
+        );
+    }
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados.erro ||
+            dados.message ||
+            "Erro HTTP " + resposta.status
+        );
+    }
+
+    return dados;
+}
+
+// CARREGAR USUÁRIOS CADASTRADOS
+async function carregarUsuarios() {
+    mensagem.className = "mensagem";
+    mensagem.textContent = "Carregando usuários...";
+    lista.replaceChildren();
+
+    try {
+        const resposta = await fetch(API_URL);
+        const usuarios = await lerResposta(resposta);
+
+        if (!Array.isArray(usuarios)) {
+            throw new Error(
+                "A rota GET /usuarios precisa retornar uma lista."
+            );
+        }
+
+        lista.replaceChildren();
+
+        if (usuarios.length === 0) {
+            mensagem.textContent = "Nenhum usuário cadastrado.";
+            return;
+        }
+
+        usuarios.forEach(usuario => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const nome = document.createElement("p");
+            nome.textContent =
+                "Nome: " + (usuario.nome || "Não informado");
+
+            const email = document.createElement("p");
+            email.textContent =
+                "E-mail: " +
+                (usuario.email || usuario.usuario || "Não informado");
+
+            const setor = document.createElement("p");
+            setor.className = "setor";
+            setor.textContent =
+                "Setor: " + (usuario.tipo || "Não informado");
+
+            card.append(nome, email, setor);
+            lista.appendChild(card);
+        });
+
+        mensagem.className = "mensagem sucesso";
+        mensagem.textContent =
+            usuarios.length + " usuário(s) cadastrado(s).";
+
+    } catch (erro) {
+        console.error("Erro ao carregar usuários:", erro);
+
+        mensagem.className = "mensagem erro";
+        mensagem.textContent = erro instanceof TypeError
+            ? "Não foi possível conectar ao servidor. Verifique se ele está ligado."
+            : erro.message;
+    }
+}
+
+// CADASTRAR USUÁRIO
+formulario.addEventListener("submit", async function(evento) {
+    evento.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+    const tipo = document.getElementById("tipo").value;
+
+    if (!nome || !email || !senha || !tipo) {
+        mensagem.className = "mensagem erro";
+        mensagem.textContent = "Preencha todos os campos.";
+        return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Cadastrando...";
+
+    try {
+        const resposta = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nome: nome,
+                email: email,
+                usuario: email,
+                senha: senha,
+                tipo: tipo
+            })
+        });
+
+        await lerResposta(resposta);
+
+        mensagem.className = "mensagem sucesso";
+        mensagem.textContent = "Usuário cadastrado com sucesso!";
+
+        formulario.reset();
+
+        // ATUALIZA A LISTA APÓS O CADASTRO
+        await carregarUsuarios();
+
+    } catch (erro) {
+        console.error("Erro no cadastro:", erro);
+
+        mensagem.className = "mensagem erro";
+        mensagem.textContent = erro instanceof TypeError
+            ? "Não foi possível conectar ao servidor. Verifique se ele está ligado."
+            : erro.message;
+
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Cadastrar usuário";
+    }
+});
+
+// CARREGA A LISTA AO ABRIR A PÁGINA
+carregarUsuarios();
+</script>
+
+</body>
+</html>

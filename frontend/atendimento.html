@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102c4b">
+    <title>Atendimento | CliniVera</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #172b4d;
+            background: #f3f7fc;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            --primary: #1677c8;
+            --primary-dark: #105a9b;
+            --muted: #718096;
+            --border: #e2eaf3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .topbar {
+            min-height: 74px;
+            padding: 0 6vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #102c4b;
+            color: #fff;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #1677c8;
+            color: #fff;
+            font-size: 23px;
+            line-height: 1;
+        }
+
+        .topbar-label {
+            color: #c3d5e8;
+            font-size: 14px;
+        }
+
+        main {
+            width: min(1080px, calc(100% - 40px));
+            margin: 44px auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 7px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(26px, 4vw, 34px);
+            letter-spacing: -.8px;
+        }
+
+        .intro {
+            margin: 9px 0 28px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(240px, .8fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 5px 24px rgba(26, 58, 92, .07);
+        }
+
+        .form-card {
+            padding: clamp(22px, 4vw, 34px);
+        }
+
+        .section-heading {
+            margin: 0 0 5px;
+            font-size: 19px;
+        }
+
+        .section-description {
+            margin: 0 0 25px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 19px 16px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .required {
+            color: #c2413b;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            border: 1px solid #cddbeb;
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: #172b4d;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        input::placeholder {
+            color: #8795a8;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 119, 200, .14);
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .submit-button {
+            min-height: 47px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            background: var(--primary-dark);
+        }
+
+        .submit-button:focus-visible {
+            outline: 3px solid rgba(22, 119, 200, .3);
+            outline-offset: 3px;
+        }
+
+        .submit-button:disabled {
+            cursor: wait;
+            opacity: .7;
+        }
+
+        .form-message {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-message[data-state="success"] {
+            color: #167146;
+        }
+
+        .form-message[data-state="error"] {
+            color: #b42318;
+        }
+
+        .info-card {
+            padding: 24px;
+        }
+
+        .info-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            background: #eaf4fc;
+            color: var(--primary-dark);
+            font-size: 21px;
+        }
+
+        .info-card h2 {
+            margin: 0 0 9px;
+            font-size: 17px;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                min-height: 64px;
+                padding: 0 20px;
+            }
+
+            main {
+                margin: 30px auto;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topbar-label {
+                font-size: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-full {
+                grid-column: auto;
+            }
+
+            .form-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .submit-button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <a class="exit-button" href="index.html">Sair</a>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span>CliniVera</span>
+        </div>
+        <span class="topbar-label">Painel de atendimento</span>
+    </header>
+
+    <main>
+        <p class="eyebrow">Recepção</p>
+        <h1>Cadastro de paciente</h1>
+        <p class="intro">Preencha os dados para encaminhar o paciente à triagem.</p>
+
+        <div class="content-grid">
+            <section class="card form-card" aria-labelledby="form-title">
+                <h2 class="section-heading" id="form-title">Dados do paciente</h2>
+                <p class="section-description">Os campos marcados com * são obrigatórios.</p>
+
+                <form id="atendimentoForm">
+                    <div class="form-grid">
+                        <div class="field field-full">
+                            <label for="nome">Nome completo <span class="required">*</span></label>
+                            <input
+                                id="nome"
+                                name="nome"
+                                type="text"
+                                placeholder="Ex.: Maria da Silva"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="cpf">CPF <span class="required">*</span></label>
+                            <input
+                                id="cpf"
+                                name="cpf"
+                                type="text"
+                                placeholder="000.000.000-00"
+                                autocomplete="off"
+                                inputmode="numeric"
+                                maxlength="14"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="tipo">Forma de atendimento <span class="required">*</span></label>
+                            <select id="tipo" name="tipo" required>
+                                <option value="" selected disabled>Selecione uma opção</option>
+                                <option value="Convênio">Convênio</option>
+                                <option value="Particular">Particular</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <button class="submit-button" id="submitButton" type="submit">
+                            Cadastrar paciente
+                        </button>
+                        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="card info-card">
+                <span class="info-icon" aria-hidden="true">✓</span>
+                <h2>Próxima etapa: triagem</h2>
+                <p>Após o cadastro, o paciente será incluído na fila para avaliação da equipe de triagem.</p>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById("atendimentoForm");
+        const submitButton = document.getElementById("submitButton");
+        const formMessage = document.getElementById("formMessage");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando...";
+            formMessage.textContent = "";
+            formMessage.dataset.state = "";
+
+            try {
+                const response = await fetch("/atendimento", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        nome: form.elements.nome.value.trim(),
+                        cpf: form.elements.cpf.value.trim(),
+                        tipo: form.elements.tipo.value
+                    })
+                });
+
+                let data;
+
+                try {
+                    data = await response.json();
+                } catch (error) {
+                    if (error instanceof SyntaxError) {
+                        throw new Error("O servidor retornou uma resposta inválida.");
+                    }
+                    throw error;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.erro || "Não foi possível cadastrar o paciente.");
+                }
+
+                form.reset();
+                formMessage.textContent = "Paciente cadastrado e encaminhado para a triagem.";
+                formMessage.dataset.state = "success";
+            } catch (error) {
+                formMessage.textContent = error instanceof TypeError
+                    ? "Não foi possível conectar ao servidor. Tente novamente."
+                    : error.message;
+                formMessage.dataset.state = "error";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Cadastrar paciente";
+            }
+        });
+    </script>
+</body>
+
+</html>
