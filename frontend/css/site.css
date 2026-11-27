@@ -247,6 +247,39 @@ textarea::placeholder {
     transition: box-shadow .18s ease, transform .18s ease;
 }
 
+/* Keep names readable on the light patient-queue cards in triagem.html. */
+.pacientes-fila .fila-item {
+    background: #fff;
+    border-color: var(--site-border);
+}
+
+.pacientes-fila .fila-item strong {
+    color: #172b4d;
+    font-size: 17px;
+}
+
+.pacientes-fila .fila-item small {
+    color: #687b91;
+    font-size: 13px;
+}
+
+.pacientes-fila .fila-item .btn-tv {
+    min-height: 48px;
+    flex-shrink: 0;
+    padding: 12px 18px;
+    font-size: 15px;
+}
+
+/* Make the standalone call button under the triage form easy to tap. */
+.pagina > .container:last-child > .btn-tv {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 14px;
+    padding: 14px 18px;
+    font-size: 16px;
+}
+
 @media (max-width: 700px) {
     .navbar {
         flex-wrap: wrap;
