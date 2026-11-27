@@ -12,7 +12,9 @@ app.use(cors());
 app.use(express.static(path.join(__dirname, "../frontend")));
 registerInventoryRoutes(app, readDB, writeDB);
 
-const DB_FILE = path.join(__dirname, "db.json");
+// Set DB_FILE to a mounted persistent disk path on Render (for example /var/data/db.json)
+// so patient records survive service restarts and redeploys.
+const DB_FILE = process.env.DB_FILE || path.join(__dirname, "db.json");
 
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
@@ -20,15 +22,32 @@ function readDB() {
       usuarios: [],
       pacientes: [],
       triagens: [],
-      consultas: []
+      consultas: [],
+      estoque: []
     };
   }
 
-  return JSON.parse(fs.readFileSync(DB_FILE));
+  const db = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+  db.usuarios = Array.isArray(db.usuarios) ? db.usuarios : [];
+  db.pacientes = Array.isArray(db.pacientes) ? db.pacientes : [];
+  db.triagens = Array.isArray(db.triagens) ? db.triagens : [];
+  db.consultas = Array.isArray(db.consultas) ? db.consultas : [];
+  db.estoque = Array.isArray(db.estoque) ? db.estoque : [];
+  return db;
 }
 
 function writeDB(data) {
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+}
+
+function listarPacientes(db) {
+  // Patients entered directly in triage are stored in `triagens`, while
+  // reception registrations are stored in `pacientes`. Include both in the
+  // triage queue and ignore legacy records without a name.
+  return [...db.pacientes, ...db.triagens]
+    .filter(paciente => paciente && typeof (paciente.nome || paciente.paciente) === "string")
+    .map(paciente => ({ ...paciente, nome: (paciente.nome || paciente.paciente).trim() }))
+    .filter(paciente => paciente.nome);
 }
 
 function registrarChamadaTV(db, paciente, localTipo = "CONSULTÓRIO", localNumero = "01") {
@@ -109,15 +128,19 @@ app.post("/usuarios", (req, res) => {
 // ATENDIMENTO
 app.get("/atendimento", (req, res) => {
   const db = readDB();
-  res.json(db.pacientes);
+  res.json(listarPacientes(db));
 });
 
 app.post("/atendimento", (req, res) => {
-  const db = readDB();
+  const nome = typeof req.body.nome === "string" ? req.body.nome.trim() : "";
+  if (!nome) {
+    return res.status(400).json({ erro: "Informe o nome do paciente." });
+  }
 
+  const db = readDB();
   const paciente = {
     id: Date.now(),
-    nome: req.body.nome,
+    nome,
     cpf: req.body.cpf,
     tipo: req.body.tipo,
     status: "triagem",
@@ -132,13 +155,17 @@ app.post("/atendimento", (req, res) => {
 
 // TRIAGEM
 app.post("/triagem", (req, res) => {
-  const db = readDB();
+  const nome = typeof req.body.nome === "string" ? req.body.nome.trim() : "";
+  if (!nome) {
+    return res.status(400).json({ erro: "Informe o nome do paciente." });
+  }
 
+  const db = readDB();
   let risco = req.body.risco;
 
-  if (req.body.temperatura >= 39) {
+  if (Number(req.body.temperatura) >= 39) {
     risco = "vermelho";
-  } else if (req.body.temperatura >= 38) {
+  } else if (Number(req.body.temperatura) >= 38) {
     risco = "amarelo";
   } else if (!risco) {
     risco = "verde";
@@ -146,7 +173,7 @@ app.post("/triagem", (req, res) => {
 
   const triagem = {
     id: Date.now(),
-    nome: req.body.nome,
+    nome,
     sintoma: req.body.sintoma,
     temperatura: req.body.temperatura,
     alergia: req.body.alergia,
